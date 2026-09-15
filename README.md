@@ -38,7 +38,7 @@ DEEPSEEK_API_KEY=sk-你的Key
 python -m src.ingest
 ```
 
-脚本会解析 `data/raw/` 下的法规文件（`.docx` / `.pdf`），按条文切块、向量化后存入本地索引。**重复运行会重建索引，可安全重跑**。
+脚本会解析 `data/laws/` 下的法规文件（`.docx` / `.pdf`），按条文切块、向量化后存入本地索引。**重复运行会重建索引，可安全重跑**。
 
 > **关于向量模型**：脚本使用 [BAAI/bge-small-zh-v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5)（约 100MB），首次运行会自动下载到本地缓存。
 > 若下载失败（国内网络常见），先执行 `set HF_ENDPOINT=https://hf-mirror.com`（Linux/macOS 用 `export`）再重跑；或用 `pip install modelscope` 后通过 ModelScope 下载。
@@ -79,7 +79,7 @@ env-law-assistant/
 │   ├── eval_answer.py    # 回答质量评测
 │   └── questions.json    # 评测集（20 题）
 ├── data/
-│   ├── raw/          # 法规源文件（可自行增删）
+│   ├── laws/         # 法规源文件（可自行增删）
 │   └── vector_db/    # 检索索引（ingest.py 自动生成）
 ├── requirements.txt  # 依赖清单
 └── .env.example      # 环境变量模板

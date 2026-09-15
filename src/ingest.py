@@ -1,7 +1,7 @@
 """环境法规问答助手 · 建库脚本
 
 用法：python -m src.ingest
-将 data/raw/ 下的法规文件（.docx / .pdf）解析、按条文切块、向量化后
+将 data/laws/ 下的法规文件（.docx / .pdf）解析、按条文切块、向量化后
 写入 Chroma 向量库（data/vector_db/）。重复运行会清空重建，可安全重复执行。
 
 切分策略（条文语义切分）：
@@ -22,7 +22,7 @@ from sentence_transformers import SentenceTransformer
 
 # ---------- 配置 ----------
 BASE_DIR = Path(__file__).resolve().parents[1]  # 项目根（本文件在 src/ 下）
-RAW_DIR = BASE_DIR / "data" / "raw"
+RAW_DIR = BASE_DIR / "data" / "laws"
 VECTOR_DB_DIR = BASE_DIR / "data" / "vector_db"
 COLLECTION_NAME = "env_law"
 # 向量模型：本机若有 ModelScope 下载的本地副本则离线加载，否则按 HF 名自动下载
